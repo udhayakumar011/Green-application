@@ -1,0 +1,222 @@
+.successPage {
+    padding: 4rem 2rem;
+    background: #dbffe8;
+    min-height: 100vh;
+    text-align: center;
+  }
+  
+  .successIcon {
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    border-radius: 50%;
+    background: #62e58c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #003623;
+    font-weight: bold;
+  }
+  
+  .title {
+    font-size: 3rem;
+    margin-top: 2rem;
+    color: #003623;
+  }
+  
+  .subtitle {
+    color: #35654d;
+    margin-bottom: 3rem;
+  }
+  
+  .infoGrid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: auto;
+  }
+  
+  .orderCard,
+  .statusCard {
+    background: white;
+    border-radius: 25px;
+    padding: 2rem;
+    text-align: left;
+  }
+  
+  .orderId {
+    color: #006a35;
+    font-size: 2rem;
+  }
+  
+  .step {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  
+  .activeCircle,
+  .processingCircle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+  }
+  
+  .activeCircle {
+    background: #006a35;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .processingCircle {
+    background: #62e58c;
+  }
+  
+  .actions {
+    margin-top: 3rem;
+  }
+  
+  .shopBtn {
+    background: #006a35;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+  
+  @media (max-width: 768px) {
+  
+    .infoGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .title {
+      font-size: 2rem;
+    }
+  
+  }
+  .receiptBtn {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 40px;
+    background: white;
+    color: #003623;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  
+  .receiptContainer {
+    max-width: 1000px;
+    margin: auto;
+    background: rgba(255,255,255,0.55);
+    padding: 40px;
+    border-radius: 32px;
+    backdrop-filter: blur(10px);
+  }
+  
+  .receiptTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  
+  .receiptTitle {
+    font-size: 3rem;
+    color: #003623;
+  }
+  
+  .printBtn {
+    background: #b8f6d3;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 40px;
+    cursor: pointer;
+  }
+  
+  .receiptMeta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+  
+  .receiptMeta div {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+  }
+  
+  .receiptItems {
+    margin-top: 20px;
+  }
+  
+  .receiptItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #dceede;
+    gap: 20px;
+  }
+  
+  .leftReceipt {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  
+  .productImage {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+  
+  .totalCard {
+    margin-top: 40px;
+    background: linear-gradient(
+      135deg,
+      #c7f7d3,
+      #b6f0c1
+    );
+    padding: 30px;
+    border-radius: 28px;
+  }
+  
+  .totalCard div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+  
+  .totalRow {
+    border-top: 2px solid #b4dfbe;
+    padding-top: 20px;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  
+  @media (max-width: 768px) {
+  
+    .receiptTitle {
+      font-size: 2rem;
+    }
+  
+    .receiptItem {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .leftReceipt {
+      width: 100%;
+    }
+  
+  }

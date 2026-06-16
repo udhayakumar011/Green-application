@@ -1,0 +1,434 @@
+:root {
+    --primary: #006a35;
+    --primary-container: #75f39c;
+    --on-primary: #ffffff;
+    --surface: #dbffe8;
+    --surface-container-lowest1: #ffffff;
+    --surface-container: #b8f6d3;
+    --on-surface: #003623;
+    --on-surface-variant: #35654d;
+    --outline-variant: rgba(134, 184, 156, 0.3);
+    --font-headline: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --shadow: 0 40px 60px -10px rgba(0, 54, 35, 0.08);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --primary-light: #75f39c;
+    --background: #dbffe8;
+    --surface-variant: #b8f6d3;
+    --text-main: #003623;
+    --text-muted: #35654d;
+    --radius-default: 1rem;
+    --radius-lg: 2rem;
+    --radius-full: 9999px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--surface);
+    background-image: 
+        radial-gradient(at 0% 0%, hsla(148, 100%, 93%, 1) 0, transparent 50%), 
+        radial-gradient(at 100% 100%, hsla(158, 62%, 84%, 1) 0, transparent 50%);
+    color: var(--on-surface);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Leaf Pattern Overlays */
+.leafBg {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.08;
+    width: 40vw;
+}
+.leafTop { top: -5%; left: -10%; }
+.leafBottom { bottom: -5%; right: -10%; transform: scaleX(-1); }
+
+/* Navigation Bar */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(219, 255, 232, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 5%;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.menuToggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 5px;
+}
+
+.nav {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.navLink {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.navLink:hover, .navLink.active {
+    color: var(--primary);
+}
+
+.navLink.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: var(--radius-full);
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.searchBar {
+    background: var(--surface-variant);
+    padding: 0.6rem 1.25rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.searchBar:focus-within {
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.searchBar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    width: 160px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.iconBtn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+    padding: 4px;
+}
+
+.iconBtn:hover {
+    transform: scale(1.1);
+}
+
+@media (max-width: 991px) {
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        text-align: center;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .menuToggle {
+        display: block;
+    }
+
+    .searchBar {
+        display: none;
+    }
+}
+
+/* Main Content */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.loginCard {
+    background: var(--surface-container-lowest);
+    width: 100%;
+    max-width: 480px;
+    padding: 3.5rem;
+    border-radius: 2.5rem;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--outline-variant);
+}
+
+.loginHeader {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.loginHeader h1 {
+    font-family: var(--font-headline);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.loginHeader p {
+    color: var(--on-surface-variant);
+    font-size: 0.95rem;
+}
+
+/* Form Styling */
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.labelRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding: 0 0.25rem;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--on-surface-variant);
+}
+
+.forgotLink {
+    font-size: 0.75rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.inputWrapper span {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--on-surface-variant);
+    font-size: 1.25rem;
+}
+
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    background: var(--surface-container);
+    border: 2px solid transparent;
+    padding: 1rem 1rem 1rem 3rem;
+    border-radius: 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--on-surface);
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;
+    background: var(--surface-container-lowest1);
+    border-color: var(--primary-container);
+    box-shadow: 0 0 0 4px rgba(117, 243, 156, 0.2);
+}
+
+.rememberMe {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0 0.25rem;
+}
+
+.rememberMe input {
+    accent-color: var(--primary);
+    width: 1rem;
+    height: 1rem;
+}
+
+.rememberMe label {
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btnLogin {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1.1rem;
+    border: none;
+    border-radius: 100px;
+    background: linear-gradient(135deg, var(--primary), #008f47);
+    color: white;
+    font-family: var(--font-headline);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -5px rgba(0, 106, 53, 0.3);
+    transition: var(--transition);
+}
+
+.btnLogin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px -5px rgba(0, 106, 53, 0.4);
+}
+
+.btnLogin:active {
+    transform: translateY(0);
+}
+
+.signupPrompt {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--outline-variant);
+    font-size: 0.9rem;
+    color: var(--on-surface-variant);
+}
+
+.signupPrompt a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+}
+
+/* Footer */
+.footer {
+    background: var(--surface-variant);
+    border-radius: 3rem 3rem 0 0;
+    padding: 4rem 5% 2.5rem;
+    margin-top: auto;
+}
+
+.footerTop {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+    .footerTop {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.footerLogoBox .logo {
+    font-size: 1.25rem;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 900;
+}
+
+.footerLogoBox p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.footerNav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.footerNav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.footerNav a:hover {
+    color: var(--primary);
+}
+
+.socialBtns {
+    display: flex;
+    gap: 1rem;
+}
+
+.socialBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.socialBtn:hover {
+    opacity: 0.9;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 106, 53, 0.2);
+}
+
+.footerBottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 106, 53, 0.1);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}

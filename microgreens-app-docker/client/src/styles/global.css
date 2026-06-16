@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #006a35;
+    --primary-light: #75f39c;
+    --background: #dbffe8;
+    --surface: #dbffe8;
+    --surface-variant: #b8f6d3;
+    --on-surface: #003623;
+    --on-surface-variant: #35654d;
+    --text-main: #003623;
+    --text-muted: #35654d;
+    --radius-default: 1rem;
+    --radius-lg: 2rem;
+    --radius-full: 9999px;
+    --shadow: 0 10px 30px -10px rgba(0, 54, 35, 0.1);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--background);
+    color: var(--on-surface);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}

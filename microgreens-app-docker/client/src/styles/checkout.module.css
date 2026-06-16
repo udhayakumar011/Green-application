@@ -1,0 +1,274 @@
+.checkoutPage {
+    min-height: 100vh;
+    background: #dfffe7;
+    padding: 3rem;
+}
+
+.checkoutContainer {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+
+.leftSection {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.title {
+    font-size: 3rem;
+    color: #003623;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #35654d;
+    margin-top: -1rem;
+}
+
+.section {
+    background: rgba(255,255,255,0.4);
+    padding: 2rem;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.input {
+    padding: 1rem;
+    border: none;
+    border-radius: 16px;
+    background: #b8f6d3;
+    font-size: 1rem;
+    outline: none;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.rightSection {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.summaryCard {
+    background: rgba(255,255,255,0.7);
+    padding: 2rem;
+    border-radius: 32px;
+}
+
+.summaryRow,
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.totalRow {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 2rem;
+}
+
+.checkoutBtn {
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(
+        to right,
+        #007a33,
+        #65e08d
+    );
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.paymentOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .paymentCard {
+    border: 1px solid #d9e7df;
+    padding: 1rem;
+    border-radius: 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    background: white;
+  }
+  
+  .addressCard {
+    background: white;
+    border-radius: 14px;
+    padding: 1rem;
+    border: 1px solid #d9e7df;
+    margin-top: 1rem;
+  }
+  
+  .addAddressBtn {
+    margin-top: 1rem;
+    border: none;
+    background: #006a35;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* PAYMENT SECTION */
+.section {
+    background: #f4fff6;
+    border-radius: 28px;
+    padding: 2rem;
+    margin-top: 2rem;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.04);
+  }
+  
+  .section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #063d1f;
+    margin-bottom: 1.8rem;
+  }
+  
+  /* PAYMENT OPTIONS */
+  .paymentOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  
+  /* CARD */
+  .paymentCard {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    padding: 1.4rem 1.6rem;
+  
+    border-radius: 22px;
+  
+    background: #ffffff;
+  
+    border: 2px solid #dceedd;
+  
+    cursor: pointer;
+  
+    transition: all 0.3s ease;
+  
+    overflow: hidden;
+  }
+  
+  /* HOVER */
+  .paymentCard:hover {
+    transform: translateY(-3px);
+  
+    border-color: #00a63e;
+  
+    box-shadow:
+      0 10px 24px rgba(0, 166, 62, 0.12);
+  }
+  
+  /* RADIO */
+  .paymentCard input[type="radio"] {
+    width: 15px;
+    height: 15px;
+  
+    accent-color: #008f3a;
+  
+    cursor: pointer;
+  }
+  
+  /* TEXT */
+  .paymentCard span {
+    flex: 1;
+  
+    margin-left: 1rem;
+  
+    font-size: 1.1rem;
+  
+    font-weight: 600;
+  
+    color: #124c2c;
+  
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  /* ACTIVE STYLE */
+  .paymentCard:has(input:checked) {
+    border: 2px solid #009944;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #f3fff7,
+        #e2ffe9
+      );
+  
+    box-shadow:
+      0 12px 28px rgba(0, 153, 68, 0.16);
+  }
+  
+  /* OPTIONAL ICON STYLE */
+  .paymentCard::after {
+    content: "✓";
+  
+    position: absolute;
+  
+    right: 20px;
+    top: 18px;
+  
+    width: 28px;
+    height: 28px;
+  
+    border-radius: 50%;
+  
+    background: #009944;
+  
+    color: white;
+  
+    font-size: 8px;
+    font-weight: bold;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    opacity: 0;
+  
+    transform: scale(0.7);
+  
+    transition: all 0.3s ease;
+  }
+  
+  .paymentCard:has(input:checked)::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .paymentCard {
+      padding: 1rem;
+    }
+  
+    .paymentCard span {
+      font-size: 1rem;
+    }
+  }

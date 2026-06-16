@@ -1,0 +1,523 @@
+/* ===== DASHBOARD PAGE ===== */
+.dashboardPage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 5% 5rem;
+}
+
+.pageHeader {
+  margin-bottom: 2.5rem;
+}
+
+.pageTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--on-surface);
+  margin-bottom: 0.4rem;
+}
+
+.pageSubtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ===== GRID LAYOUT ===== */
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .dashboardGrid {
+      grid-template-columns: 320px 1fr;
+      align-items: start;
+  }
+}
+
+/* ===== LEFT COLUMN ===== */
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Profile Card */
+.profileCard {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 54, 35, 0.07);
+}
+
+.avatarWrapper {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light, #75f39c) 100%);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verifiedBadge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  background: var(--primary);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  font-weight: 700;
+}
+
+.userName {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--on-surface);
+  margin-bottom: 0.5rem;
+}
+
+.memberBadge {
+  display: inline-block;
+  background: var(--surface-variant, #b8f6d3);
+  color: var(--primary);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  margin-bottom: 1.75rem;
+}
+
+.contactList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: left;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--background, #dbffe8);
+  border-radius: 0.875rem;
+}
+
+.contactItem .material-symbols-outlined {
+  font-size: 1.125rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.contactLabel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.1rem;
+}
+
+.contactValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+/* Credits Card */
+.creditsCard {
+  background: linear-gradient(135deg, var(--primary) 0%, #004d26 100%);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.creditsLeaf {
+  font-size: 3rem;
+  position: absolute;
+  right: 1.5rem;
+  top: 1rem;
+  opacity: 0.3;
+}
+
+.creditsLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-bottom: 0.4rem;
+}
+
+.creditsValue {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.redeemBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.redeemBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== RIGHT COLUMN ===== */
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Generic Card */
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 54, 35, 0.07);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.75rem;
+}
+
+.cardTitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--on-surface);
+  margin-bottom: 0.25rem;
+}
+
+.cardSubtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.viewAllBtn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.viewAllBtn:hover {
+  opacity: 0.7;
+}
+
+/* Orders Table */
+.ordersTable {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+  padding: 0 1rem;
+  gap: 1rem;
+}
+
+.tableHead span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--background, #dbffe8);
+  border-radius: 0.875rem;
+  transition: background 0.2s;
+}
+
+.tableRow:hover {
+  background: var(--surface-variant, #b8f6d3);
+}
+
+.orderId {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.orderDate {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.orderAmount {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.statusBadge.delivered {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.statusBadge.processing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Saved Address */
+.savedAddressBox {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--background, #dbffe8);
+  border-radius: 1rem;
+  border: 2px dashed var(--surface-variant, #b8f6d3);
+}
+
+.savedStreet {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+.savedCity {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Address Form */
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .formRow {
+      grid-template-columns: 1fr;
+  }
+}
+
+.formLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.875rem;
+  border: 1.5px solid var(--surface-variant, #b8f6d3);
+  background: var(--background, #dbffe8);
+  font-size: 0.95rem;
+  color: var(--on-surface);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.formInput:focus {
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 106, 53, 0.1);
+}
+
+.formInput::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.updateBtn {
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, #008f47 100%);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 8px 20px rgba(0, 106, 53, 0.25);
+}
+
+.updateBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 106, 53, 0.35);
+}
+
+.cancelBtn {
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--surface-variant, #b8f6d3);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancelBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .pageTitle {
+      font-size: 1.75rem;
+  }
+
+  .tableHead,
+  .tableRow {
+      grid-template-columns: 1fr 1fr;
+  }
+
+  .tableHead span:nth-child(2),
+  .tableRow .orderDate {
+      display: none;
+  }
+
+  .card {
+      padding: 1.5rem;
+  }
+}
+
+.pageHeader {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.logoutBtn {
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  background: #006a35;
+  color: white;
+
+  border: none;
+
+  padding: 0.8rem 1.4rem;
+
+  border-radius: 12px;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+.logoutBtn:hover {
+  background: #004d26;
+  transform: translateY(-2px);
+}
+@media (max-width: 768px) {
+
+  .pageHeader {
+    padding-top: 4rem;
+  }
+
+  .logoutBtn {
+
+    width: 100%;
+
+    position: static;
+
+    margin-top: 1rem;
+  }
+
+}
